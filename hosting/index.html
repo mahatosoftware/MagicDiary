@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Magic Circle on Magic Diary</title>
+    <meta name="description" content="You've been invited to join a Magic Circle on Magic Diary. Coordinate shared diaries, responsibilities, reminders, and split expenses seamlessly.">
+    
+    <!-- Open Graph for rich link previews in WhatsApp, Telegram, iMessage, SMS -->
+    <meta property="og:title" content="Join Magic Circle on Magic Diary ⭕">
+    <meta property="og:description" content="You're invited to join a collaborative Magic Circle! Coordinate shared life records, assign responsibilities, and split expenses together.">
+    <meta property="og:type" content="website">
+
+    <style>
+        :root {
+            --primary: #7C3AED;
+            --primary-dark: #6D28D9;
+            --primary-light: #A78BFA;
+            --bg: #0F172A;
+            --card-bg: #1E293B;
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --accent: #10B981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 50%, #0F172A 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 440px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 28px;
+            padding: 36px 28px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+            text-align: center;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-badge {
+            width: 68px;
+            height: 68px;
+            background: linear-gradient(135deg, #7C3AED, #A78BFA);
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            margin-bottom: 20px;
+            box-shadow: 0 12px 30px -6px rgba(124, 58, 237, 0.5);
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            color: #FFFFFF;
+        }
+
+        p.subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .code-box {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px dashed rgba(167, 139, 250, 0.35);
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 24px;
+        }
+
+        .code-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .code-value {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: #C4B5FD;
+            margin-bottom: 10px;
+        }
+
+        .btn-copy {
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            color: var(--text-main);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-copy:hover {
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .btn-primary {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, #7C3AED, #8B5CF6);
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: 700;
+            padding: 15px;
+            border-radius: 14px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 25px -5px rgba(124, 58, 237, 0.45);
+            transition: transform 0.15s, box-shadow 0.15s;
+            margin-bottom: 12px;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 600;
+            padding: 13px;
+            border-radius: 14px;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #10B981;
+            color: white;
+            padding: 10px 22px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .footer-note {
+            margin-top: 22px;
+            font-size: 12px;
+            color: #64748B;
+            line-height: 1.5;
+        }
+
+        .footer-links {
+            margin-top: 16px;
+            font-size: 11px;
+            color: #64748B;
+        }
+
+        .footer-links a {
+            color: #94A3B8;
+            text-decoration: none;
+            margin: 0 6px;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo-badge">⭕</div>
+        <h1>Magic Circle Invitation</h1>
+        <p class="subtitle">You've been invited to join a circle on <strong>Magic Diary</strong>. Coordinate shared diaries, responsibilities, reminders, and split expenses together.</p>
+
+        <div class="code-box">
+            <div class="code-label">Invite Code</div>
+            <div id="codeDisplay" class="code-value">------</div>
+            <button class="btn-copy" onclick="copyCode()">
+                <span>📋</span> Copy Code
+            </button>
+        </div>
+
+        <a id="openAppBtn" href="#" class="btn-primary">Open in Magic Diary App</a>
+        <a id="playStoreBtn" href="https://play.google.com/store/apps/details?id=in.mahato.magicdiary" class="btn-secondary">
+            Get it on Google Play
+        </a>
+
+        <div class="footer-note">Already installed? Tap "Open in Magic Diary App" or enter the code manually in the app.</div>
+
+        <div class="footer-links">
+            <a href="/privacy_policy.html">Privacy Policy</a> •
+            <a href="/delete_account.html">Account Deletion</a>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">Code copied to clipboard!</div>
+
+    <script type="text/javascript">
+        var playStoreUrl = "https://play.google.com/store/apps/details?id=in.mahato.magicdiary";
+        
+        // Extract invite code from URL path (/join/CODE or ?code=CODE)
+        var pathname = window.location.pathname;
+        var match = pathname.match(/\/join\/([^\/?#]+)/i);
+        var urlParams = new URLSearchParams(window.location.search);
+        var code = (match ? decodeURIComponent(match[1]) : (urlParams.get("code") || "")).trim().toUpperCase();
+
+        if (code) {
+            document.getElementById("codeDisplay").innerText = code;
+        } else {
+            document.getElementById("codeDisplay").innerText = "MAGIC-CIRCLE";
+        }
+
+        var appSchemeUrl = code ? ("magicdiary://circles/join?code=" + encodeURIComponent(code)) : "magicdiary://";
+        var isAndroid = /Android/i.test(navigator.userAgent);
+        var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+        // Configure buttons
+        var openAppBtn = document.getElementById("openAppBtn");
+        
+        if (isAndroid) {
+            // Android Intent syntax: triggers native app directly if installed, falls back smoothly to Play Store
+            var host = window.location.hostname || "magicdiary.mahato.in";
+            var androidIntent = "intent://" + host + "/join/" + encodeURIComponent(code) + "#Intent;scheme=https;package=in.mahato.magicdiary;S.browser_fallback_url=" + encodeURIComponent(playStoreUrl) + ";end;";
+            openAppBtn.href = androidIntent;
+        } else {
+            openAppBtn.href = appSchemeUrl;
+        }
+
+        function copyCode() {
+            var codeText = code || document.getElementById("codeDisplay").innerText;
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(codeText);
+            } else {
+                var el = document.createElement("textarea");
+                el.value = codeText;
+                document.body.appendChild(el);
+                el.select();
+                document.execCommand("copy");
+                document.body.removeChild(el);
+            }
+            var toast = document.getElementById("toast");
+            toast.classList.add("show");
+            setTimeout(function() {
+                toast.classList.remove("show");
+            }, 2500);
+        }
+
+        // On mobile, attempt to open the app automatically
+        if (code && (isAndroid || isIOS)) {
+            setTimeout(function() {
+                if (isAndroid) {
+                    var host = window.location.hostname || "magicdiary.mahato.in";
+                    window.location.href = "intent://" + host + "/join/" + encodeURIComponent(code) + "#Intent;scheme=https;package=in.mahato.magicdiary;end;";
+                } else if (isIOS) {
+                    window.location.href = appSchemeUrl;
+                }
+            }, 300);
+        }
+    </script>
+</body>
+</html>

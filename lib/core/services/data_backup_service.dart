@@ -37,7 +37,7 @@ class DataBackupService {
     // 2. Backup Manifest
     final manifest = {
       'appName': 'Magic Diary',
-      'appVersion': '1.0.13+13',
+      'appVersion': '1.0.14+14',
       'exportedAt': now.toIso8601String(),
       'userId': package.userId,
       'username': profile?.username.isNotEmpty == true ? '@${profile!.username}' : null,

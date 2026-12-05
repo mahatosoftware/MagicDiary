@@ -73,8 +73,8 @@ class AppInfo {
   const AppInfo({
     this.appName = 'Magic Diary',
     this.packageName = 'in.mahato.magicdiary',
-    this.version = '1.0.13',
-    this.buildNumber = '13',
+    this.version = '1.0.14',
+    this.buildNumber = '14',
   });
 
   String get versionString => 'v$version+$buildNumber';
@@ -87,8 +87,8 @@ final appInfoProvider = FutureProvider<AppInfo>((ref) async {
     return AppInfo(
       appName: info.appName.isNotEmpty ? info.appName : 'Magic Diary',
       packageName: info.packageName.isNotEmpty ? info.packageName : 'in.mahato.magicdiary',
-      version: info.version.isNotEmpty ? info.version : '1.0.13',
-      buildNumber: info.buildNumber.isNotEmpty ? info.buildNumber : '13',
+      version: info.version.isNotEmpty ? info.version : '1.0.14',
+      buildNumber: info.buildNumber.isNotEmpty ? info.buildNumber : '14',
     );
   } catch (_) {
     return const AppInfo();

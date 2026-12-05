@@ -1,0 +1,28 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "in.mahato.magicdiary",
+      "sha256_cert_fingerprints": [
+        "C0:D0:81:C3:69:B7:3A:E4:63:CC:4C:AB:48:3B:94:33:FC:AE:73:1C:0C:24:EA:15:A7:B0:1E:46:B0:63:22:A5",
+        "B7:FF:F0:73:D3:5B:BA:2E:B1:A8:93:DB:2E:30:5A:94:59:D9:3F:6D:E1:58:16:2E:64:C4:17:FA:31:73:27:53",
+        "2C:0C:FA:71:8D:7A:E8:36:DA:FA:80:3B:7F:F6:FE:B9:AB:C5:2E:73:A4:88:B4:D4:45:DA:2F:FA:39:EF:51:BA",
+        "99:7C:AF:9B:8B:2A:DD:AF:77:31:B1:34:4B:FD:93:88:DC:7E:52:B1:E7:AF:FC:98:CE:93:53:69:44:6F:9D:A1"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "in.mahato.magicdiary.dev",
+      "sha256_cert_fingerprints": [
+        "C0:D0:81:C3:69:B7:3A:E4:63:CC:4C:AB:48:3B:94:33:FC:AE:73:1C:0C:24:EA:15:A7:B0:1E:46:B0:63:22:A5",
+        "B7:FF:F0:73:D3:5B:BA:2E:B1:A8:93:DB:2E:30:5A:94:59:D9:3F:6D:E1:58:16:2E:64:C4:17:FA:31:73:27:53",
+        "2C:0C:FA:71:8D:7A:E8:36:DA:FA:80:3B:7F:F6:FE:B9:AB:C5:2E:73:A4:88:B4:D4:45:DA:2F:FA:39:EF:51:BA",
+        "99:7C:AF:9B:8B:2A:DD:AF:77:31:B1:34:4B:FD:93:88:DC:7E:52:B1:E7:AF:FC:98:CE:93:53:69:44:6F:9D:A1"
+      ]
+    }
+  }
+]
