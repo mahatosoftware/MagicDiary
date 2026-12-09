@@ -163,12 +163,12 @@ void main() {
       const appInfo = AppInfo(
         appName: 'Magic Diary',
         packageName: 'in.mahato.magicdiary',
-        version: '1.0.14',
-        buildNumber: '14',
+        version: '1.0.15',
+        buildNumber: '15',
       );
 
-      expect(appInfo.versionString, equals('v1.0.14+14'));
-      expect(appInfo.displaySubtitle, contains('in.mahato.magicdiary (v1.0.14+14 Production)'));
+      expect(appInfo.versionString, equals('v1.0.15+15'));
+      expect(appInfo.displaySubtitle, contains('in.mahato.magicdiary (v1.0.15+15 Production)'));
       expect(appInfo.displaySubtitle, contains('Your Life. Your Records. Your Reminders.'));
     });
   });
